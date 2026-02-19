@@ -10,7 +10,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement
 // We don't use @SpringBootApplication since we don't need component scanning
 @EnableAutoConfiguration
 @SpringBootConfiguration(proxyBeanMethods = false)
-@Import(Beans::class)
+@Import(Beans::class, petklinik.backend.security.SecurityConfig::class)
 @EnableCaching
 @EnableTransactionManagement
 class BackendApplication
