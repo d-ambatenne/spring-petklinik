@@ -21,10 +21,10 @@ class Beans : BeanRegistrarDsl({
     }
 
     // Router with automatic wiring by type of the function parameters
-    registerBean(::globalRouter)
-    registerBean(::petRouter)
-    registerBean(::vetRouter)
-    registerBean(::ownerRouter)
+    registerBean { globalRouter() }
+    registerBean { petRouter(bean(), bean(), bean(), bean()) }
+    registerBean { vetRouter(bean(), bean()) }
+    registerBean { ownerRouter(bean(), bean(), bean()) }
 
     // Customization of Spring Boot configuration to use only specific HTTP converters
     registerBean {
